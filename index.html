@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мединар №4 ШМП — Образовательный Портал</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Inter) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Toast Notification (Custom alert replacement) -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 opacity-0 translate-y-10 pointer-events-none flex items-center space-x-2 z-50">
+        <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        <span id="toast-text" class="text-sm font-medium">Ссылка скопирована!</span>
+    </div>
+
+    <!-- Top Banner -->
+    <header class="bg-gradient-to-r from-blue-700 via-indigo-700 to-indigo-800 text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500 text-white mb-2 uppercase tracking-wider">
+                    Апрель 2025-2026 уч. год
+                </span>
+                <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">Мединар №4 ШМП</h1>
+                <p class="text-indigo-100 text-xs md:text-sm mt-1">
+                    Школа Молодого Педагога • Методический кабинет
+                </p>
+            </div>
+            
+            <!-- Quick cloud links and overall actions -->
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="https://cloud.mail.ru/public/6Euo/Ct1uqJYPV" target="_blank" 
+                   class="inline-flex items-center space-x-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-2 px-4 rounded-xl transition duration-150 border border-white/10 text-xs md:text-sm">
+                    <svg class="w-5 h-5 text-indigo-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                    <span>Облако материалов</span>
+                </a>
+                <button onclick="resetAllProgress()" class="text-indigo-200 hover:text-white text-xs underline">
+                    Сбросить прогресс
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Layout -->
+    <div class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 sm:px-6 lg:px-8 flex flex-col lg:flex-row gap-6">
+        
+        <!-- Sidebar Navigation (Responsive tabs) -->
+        <aside class="w-full lg:w-80 shrink-0">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sticky top-6">
+                <h2 class="text-sm font-semibold text-slate-400 uppercase tracking-wider mb-3 px-2">Разделы портала</h2>
+                
+                <!-- Desktop Navigation Menu -->
+                <nav class="space-y-1.5" id="nav-container">
+                    <!-- Dashboard Link -->
+                    <button onclick="switchTab('dashboard')" id="btn-dashboard" class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-sm transition-all bg-indigo-50 text-indigo-700 shadow-sm">
+                        <span class="flex items-center space-x-2.5">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"></path></svg>
+                            <span>Обзор и Дашборд</span>
+                        </span>
+                        <span class="text-xs bg-indigo-200 text-indigo-800 py-0.5 px-2 rounded-full font-bold">Инфо</span>
+                    </button>
+
+                    <div class="border-t border-slate-100 my-2"></div>
+                    
+                    <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 px-2 pt-1">Доклады и Темы</p>
+
+                    <!-- Dynamically Generated Topic Links -->
+                    <div class="space-y-1" id="topics-menu-list">
+                        <!-- Filled by JS -->
+                    </div>
+                </nav>
+
+                <!-- Interactive Sidebar Progress Card -->
+                <div class="mt-6 pt-5 border-t border-slate-100">
+                    <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-xl p-4 text-white shadow-md relative overflow-hidden">
+                        <div class="absolute -right-6 -bottom-6 w-24 h-24 bg-indigo-500/10 rounded-full blur-xl"></div>
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">Ваш прогресс</h3>
+                        <div class="flex items-baseline space-x-1.5 mt-2">
+                            <span id="progress-count" class="text-2xl font-black text-white">0</span>
+                            <span class="text-xs text-slate-400">из 8 вебинаров</span>
+                        </div>
+                        <div class="w-full bg-slate-700 h-2 rounded-full mt-3 overflow-hidden">
+                            <div id="progress-bar" class="bg-indigo-500 h-full transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <p id="progress-status-text" class="text-xs text-slate-300 mt-2 font-medium">Начните изучение тем!</p>
+                    </div>
+                </div>
+
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 min-w-0">
+            
+            <!-- ====== DASHBOARD TAB ====== -->
+            <div id="tab-dashboard" class="space-y-6">
+                <!-- Welcome Section -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 rounded-full -mr-20 -mt-20 pointer-events-none"></div>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-900 mb-2">Добро пожаловать на интерактивную платформу Мединара!</h2>
+                    <p class="text-slate-600 text-sm max-w-2xl leading-relaxed">
+                        Данный ресурс разработан для удобной навигации по докладам Школы Молодого Педагога на апрель 2025-2026 учебного года. Каждая тема вебинара снабжена структурированной инфографикой, краткой аннотацией, списком ключевых инсайтов и прямыми ссылками на скачивание презентаций и записей.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-4 items-center">
+                        <div class="flex items-center space-x-2 text-xs text-slate-500">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                            <span>Интерактивные инфографики</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-xs text-slate-500">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                            <span>Копирование ссылок в один клик</span>
+                        </div>
+                        <div class="flex items-center space-x-2 text-xs text-slate-500">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <span>Конспектирование</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid of Topics -->
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center space-x-2">
+                        <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        <span>Каталог вебинаров (Апрель)</span>
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4" id="dashboard-grid">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Instructions Banner -->
+                <div class="bg-amber-50 rounded-2xl border border-amber-200 p-5 flex items-start space-x-4">
+                    <div class="bg-amber-100 p-2.5 rounded-xl text-amber-800 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-amber-900 text-sm">Инструкция для изучения материалов</h4>
+                        <p class="text-amber-800 text-xs mt-1 leading-relaxed">
+                            Выберите интересующую вас тему на боковой панели или нажмите на кнопку «Изучить» на плитках выше. Нажмите на зеленую кнопку ссылки внутри темы для перехода на Яндекс.Диск, Google Drive или Облако Mail.ru, где хранятся записи семинаров. Вы можете отмечать галочкой изученные темы и использовать встроенный блокнот справа на страницах тем.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Certificate Block (Visible when progress is 100%) -->
+                <div id="certificate-card" class="bg-gradient-to-r from-emerald-600 to-teal-700 rounded-2xl text-white p-6 shadow-lg relative overflow-hidden hidden">
+                    <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="space-y-1.5">
+                            <span class="inline-block bg-emerald-500 text-emerald-50 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                Отличная работа!
+                            </span>
+                            <h3 class="text-xl font-extrabold">Все материалы мединара изучены!</h3>
+                            <p class="text-emerald-100 text-xs max-w-md">
+                                Вы успешно ознакомились со всеми 8 докладами Школы Молодого Педагога. Сгенерируйте и скачайте персональный сертификат участника.
+                            </p>
+                        </div>
+                        <button onclick="openCertificateModal()" class="bg-white hover:bg-emerald-50 text-emerald-800 font-bold py-2.5 px-5 rounded-xl transition shadow text-sm shrink-0">
+                            Сгенерировать сертификат
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ====== INDIVIDUAL TOPIC TEMPLATE VIEW ====== -->
+            <div id="tab-topic-view" class="space-y-6 hidden">
+                
+                <!-- Back Button / Topic Navigation header -->
+                <div class="flex items-center justify-between">
+                    <button onclick="switchTab('dashboard')" class="inline-flex items-center space-x-1.5 text-slate-500 hover:text-slate-800 text-sm font-medium transition">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                        <span>Вернуться к обзору</span>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <span id="topic-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold">Тема X</span>
+                    </div>
+                </div>
+
+                <!-- Main Grid: Info/Visual on left, Notes/Links on right -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Left: Details & Infographics (Span 2) -->
+                    <div class="lg:col-span-2 space-y-6">
+                        
+                        <!-- Main Header and Speaker -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                            <h2 id="topic-title" class="text-xl md:text-2xl font-extrabold text-slate-900 leading-tight">
+                                Название доклада подгрузится динамически
+                            </h2>
+                            
+                            <!-- Speaker Profile Card -->
+                            <div class="flex items-center space-x-3.5 p-3.5 bg-slate-50 rounded-xl border border-slate-100">
+                                <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold text-lg border border-indigo-200" id="speaker-avatar">
+                                    С
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Спикер мединара</span>
+                                    <h4 id="topic-speaker" class="font-bold text-slate-800 text-sm">ФИО Спикера</h4>
+                                    <p class="text-slate-500 text-xs">Практикующий педагог</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Annotation Block -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
+                                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                                <span>Методическая аннотация</span>
+                            </h3>
+                            <div id="topic-annotation" class="text-slate-600 text-sm leading-relaxed space-y-3">
+                                <!-- Loaded dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Visual Schema Container -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-2">
+                                    <svg class="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 3.055A9.003 9.003 0 1020.945 13H11V3.055z"></path></svg>
+                                    <span>Методическая схема / Инфографика</span>
+                                </h3>
+                                <span class="text-[10px] font-semibold text-slate-400 bg-slate-100 py-0.5 px-2 rounded">Интерактивная модель</span>
+                            </div>
+                            
+                            <div id="topic-schema-content" class="p-2 md:p-4 rounded-xl border border-slate-100 bg-slate-50/50">
+                                <!-- Dynamic SVG / Infographic will load here -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Right: Links, Checklists, and Personal Notes -->
+                    <div class="space-y-6">
+                        
+                        <!-- Link and Access -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Доступ к записям</h3>
+                            
+                            <!-- Large Link Button -->
+                            <a id="topic-main-link" href="#" target="_blank" class="w-full flex items-center justify-center space-x-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md transition duration-150 text-sm text-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                <span>Открыть материалы</span>
+                            </a>
+
+                            <!-- Copy helper -->
+                            <div class="space-y-1.5 pt-2">
+                                <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Прямая ссылка (для копирования)</label>
+                                <div class="flex items-center space-x-1.5 bg-slate-50 p-2 rounded-xl border border-slate-100">
+                                    <input type="text" id="topic-link-input" readonly class="bg-transparent border-none text-slate-500 text-xs select-all focus:outline-none flex-1 truncate">
+                                    <button onclick="copyCurrentTopicLink()" class="p-1.5 hover:bg-slate-200 text-slate-500 hover:text-slate-800 rounded-lg transition" title="Копировать ссылку">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p class="text-[11px] text-slate-400 leading-normal">
+                                <span class="font-bold text-slate-500">Инструкция:</span> Скопируйте ссылку кнопкой выше и вставьте её непосредственно в адресную строку вашего браузера, чтобы мгновенно перейти на платформу, где хранятся записи материалов.
+                            </p>
+                        </div>
+
+                        <!-- Study Status Box -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                            <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider">Статус изучения</h3>
+                            <label class="flex items-center space-x-3 cursor-pointer p-3 bg-slate-50 hover:bg-slate-100/80 rounded-xl border border-slate-100 transition-colors">
+                                <input type="checkbox" id="topic-completed-check" onchange="toggleTopicCompletionCurrent()" class="w-5 h-5 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500">
+                                <span class="text-sm font-semibold text-slate-700" id="topic-completed-label">Тема не изучена</span>
+                            </label>
+                        </div>
+
+                        <!-- Notes Area -->
+                        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="text-sm font-bold text-slate-400 uppercase tracking-wider flex items-center space-x-1.5">
+                                    <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                                    <span>Ваши заметки / Конспект</span>
+                                </h3>
+                                <span class="text-[10px] text-slate-400 italic">Автосохранение</span>
+                            </div>
+                            <textarea id="topic-notes" oninput="saveCurrentTopicNotes()" placeholder="Запишите сюда ключевые тезисы, методы или вопросы..." class="w-full h-40 border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 custom-scrollbar"></textarea>
+                            <p class="text-[10px] text-slate-400 text-right">Данные хранятся в вашей текущей сессии</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Certificate Generation Modal -->
+    <div id="certificate-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-50 hidden transition-opacity duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-6 relative overflow-hidden transform scale-95 transition-transform duration-300" id="certificate-modal-box">
+            
+            <div class="flex justify-between items-start">
+                <h3 class="text-xl font-bold text-slate-900">Выдача методического сертификата</h3>
+                <button onclick="closeCertificateModal()" class="text-slate-400 hover:text-slate-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Form -->
+            <div class="space-y-3">
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider">Введите ваше ФИО для сертификата</label>
+                <input type="text" id="cert-user-name" placeholder="Иванова Анна Сергеевна" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                <label class="block text-xs font-bold text-slate-500 uppercase tracking-wider mt-3">Ваша школа / Организация</label>
+                <input type="text" id="cert-user-school" placeholder="КГУ ОШ №4" class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+            </div>
+
+            <div class="bg-slate-50 border border-slate-100 p-4 rounded-xl text-center">
+                <p class="text-xs text-slate-500">
+                    Нажимая кнопку ниже, портал сгенерирует стилизованное благодарственное письмо за прохождение Мединара №4 Школы Молодого Педагога (ШМП) 2025-2026 уч. года.
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center space-x-3">
+                <button onclick="closeCertificateModal()" class="w-1/2 border border-slate-200 text-slate-600 hover:bg-slate-50 font-semibold py-3 rounded-xl transition text-sm text-center">
+                    Отмена
+                </button>
+                <button onclick="generateAndOpenCertificate()" class="w-1/2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition text-sm text-center shadow">
+                    Создать
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable Certificate Page (Dynamic Render Frame / Modal) -->
+    <div id="certificate-print-view" class="fixed inset-0 bg-white z-[100] hidden overflow-y-auto p-4 md:p-8 flex flex-col items-center justify-center">
+        <!-- Close Print View -->
+        <div class="absolute top-4 right-4 print:hidden flex space-x-3">
+            <button onclick="window.print()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg shadow transition text-sm">
+                Печать / Сохранить PDF
+            </button>
+            <button onclick="closeCertificatePrintView()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold py-2 px-4 rounded-lg transition text-sm">
+                Закрыть
+            </button>
+        </div>
+
+        <!-- Certificate Container to Print -->
+        <div class="w-full max-w-4xl bg-white border-[16px] border-double border-indigo-900 p-8 md:p-12 text-center space-y-6 shadow-2xl relative my-8" style="min-height: 600px;">
+            <div class="absolute inset-4 border border-indigo-200 pointer-events-none"></div>
+            
+            <div class="space-y-2 mt-4">
+                <span class="text-indigo-900 font-bold uppercase tracking-widest text-xs block">Школа Молодого Педагога 2025-2026</span>
+                <h1 class="text-3xl md:text-5xl font-serif text-slate-900 tracking-tight font-extrabold">СЕРТИФИКАТ</h1>
+                <p class="text-slate-500 italic text-sm">настоящим подтверждается, что</p>
+            </div>
+
+            <div class="py-4">
+                <p id="cert-output-name" class="text-2xl md:text-4xl font-serif font-bold text-indigo-900 underline decoration-indigo-200 underline-offset-8">
+                    Иванова Анна Сергеевна
+                </p>
+                <p id="cert-output-school" class="text-slate-600 text-md font-medium mt-3">
+                    КГУ ОШ №4
+                </p>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-slate-600 text-xs md:text-sm leading-relaxed border-t border-b border-slate-100 py-6">
+                успешно изучил(а) и освоил(а) в полном объеме методические и дидактические материалы в рамках 
+                <span class="font-bold text-indigo-900">«Мединара №4 ШМП» на тему повышения качества преподавания русского языка и литературы, а также читательской и функциональной грамотности учащихся</span>, прошедшего в апреле 2026 года.
+            </div>
+
+            <!-- Program details list -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-[10px] text-slate-400 max-w-3xl mx-auto pt-2">
+                <div>• Интерактивные игры (ООП)</div>
+                <div>• Цифровые технологии</div>
+                <div>• Осмысление текстов</div>
+                <div>• Виды речевой деятельности</div>
+                <div>• Французские мастерские</div>
+                <div>• Перевёрнутый класс</div>
+                <div>• Дифференциация Diffit</div>
+                <div>• Критическое медиамышление</div>
+            </div>
+
+            <!-- Signatures / Footer -->
+            <div class="flex justify-between items-end pt-8 px-4 max-w-3xl mx-auto">
+                <div class="text-left">
+                    <div class="border-b border-slate-300 w-36 py-1 text-slate-400 text-xs italic">Электронная подпись</div>
+                    <p class="text-xs font-bold text-slate-700 mt-1">Методкабинет ШМП</p>
+                    <p class="text-[10px] text-slate-400">Координатор Портала</p>
+                </div>
+                <div class="text-center">
+                    <!-- Placeholder Seal -->
+                    <div class="w-16 h-16 rounded-full border-4 border-indigo-900/40 flex items-center justify-center mx-auto text-[8px] font-bold text-indigo-900/60 rotate-12">
+                        ШМП ПЕЧАТЬ
+                    </div>
+                </div>
+                <div class="text-right">
+                    <p class="text-xs text-slate-500">Дата: <span class="font-bold text-slate-700">Апрель, 2026 г.</span></p>
+                    <p class="text-[10px] text-slate-400">ID: <span id="cert-output-id">CERT-123456</span></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Site Footer -->
+    <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+            <p class="text-sm">Школа Молодого Педагога (ШМП) — Все права защищены © 2025-2026</p>
+            <p class="text-xs text-slate-500">Разработано в соответствии с планом вебинаров Мединара №4 на Апрель.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic and Data -->
+    <script>
+        // Database of Topics based on the provided image
+        const topicsData = [
+            {
+                id: 1,
+                title: "Использование интерактивных игр на уроках русского языка и литературы для развития памяти, воображения, критического мышления в среднем звене для детей с ООП",
+                shortTitle: "1. Интерактивные игры (ООП)",
+                speaker: "Петлюк Валентина Васильевна",
+                link: "https://drive.google.com/drive/folders/10_Fr_JK8iu8jlMsZRAmh7Zs6ebru493v",
+                annotation: `
+                    <p>Доклад посвящен методологии интеграции интерактивного игрового компонента в учебный процесс для детей с особыми образовательными потребностями (ООП) в рамках среднего звена школы.</p>
+                    <p class="font-semibold text-slate-800 mt-2">Ключевые аспекты:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-2">
+                        <li><strong>Адаптация механик:</strong> Применение упрощенных, но увлекательных правил в игровых заданиях для предотвращения утомляемости.</li>
+                        <li><strong>Когнитивное развитие:</strong> Игры направлены на тренировку кратковременной и долговременной памяти посредством визуальных и текстовых ассоциаций.</li>
+                        <li><strong>Развитие воображения:</strong> Создание словесных картин, дописывание сказок, ассоциативные загадки.</li>
+                        <li><strong>Критическое мышление:</strong> Простые логические цепочки в игровой форме, разграничение фактов и мнений.</li>
+                    </ul>
+                `,
+                schemaType: "game-schema"
+            },
+            {
+                id: 2,
+                title: "Использование цифровых технологий на уроках русского языка",
+                shortTitle: "2. Цифровые технологии",
+                speaker: "Рысова Жанар Нугербековна",
+                link: "https://docs.google.com/document/d/1MOTij2YshMdRxLRi5FHemZ9NqvXEHbQ5/edit",
+                annotation: `
+                    <p>Практический обзор инновационных цифровых платформ и инструментов, которые педагог может эффективно использовать на разных этапах современного урока русского языка.</p>
+                    <p class="font-semibold text-slate-800 mt-2">Основные направления цифровизации:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-2">
+                        <li><strong>Формирующее оценивание:</strong> Интерактивные тесты и викторины (Wordwall, Kahoot, Quizizz) для моментального замера понимания орфограмм и пунктограмм.</li>
+                        <li><strong>Интерактивные доски:</strong> Использование Padlet или Miro для совместной групповой работы над грамматическими разборами.</li>
+                        <li><strong>Игровые тренажеры:</strong> Систематическая отработка орфографической зоркости в цифровом интерактивном режиме, исключающая монотонную бумажную работу.</li>
+                    </ul>
+                `,
+                schemaType: "digital-schema"
+            },
+            {
+                id: 3,
+                title: "Методика работы с текстом на этапе осмысления в рамках стратегиального подхода",
+                shortTitle: "3. Осмысление текстов",
+                speaker: "Бурасова Наталья Викторовна",
+                link: "https://cloud.mail.ru/public/xoLX/x26GLd74x",
+                annotation: `
+                    <p>Глубокий методический анализ этапа осмысления (активного чтения) в технологии развития критического мышления через чтение и письмо (РКМЧП).</p>
+                    <p class="font-semibold text-slate-800 mt-2">Методические стратегии:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-2">
+                        <li><strong>Стратегия ИНСЕРТ (INSERT):</strong> Интерактивная разметка текста значками («V» – знаю, «+» – новое, «-» – думал иначе, «?» – хочу узнать подробнее) в процессе чтения.</li>
+                        <li><strong>Толстые и тонкие вопросы:</strong> Формулирование вопросов репродуктивного («кто?», «когда?») и проблемного («почему вы думаете...?») характера.</li>
+                        <li><strong>Двойной дневник:</strong> Фиксация ключевых цитат слева и личных комментариев/ассоциаций справа.</li>
+                    </ul>
+                `,
+                schemaType: "text-comprehension-schema"
+            },
+            {
+                id: 4,
+                title: "Совершенствование видов речевой деятельности учащихся в их взаимосвязи: чтения, письма, говорения",
+                shortTitle: "4. Виды речевой деятельности",
+                speaker: "Кузнецова Светлана Геннадьевна",
+                link: "https://cloud.mail.ru/public/yyYQ/zWrFZDyEF",
+                annotation: `
+                    <p>В докладе рассматривается концепция единого речевого развития ученика через преодоление изолированности преподавания чтения, письма и говорения.</p>
+                    <p class="font-semibold text-slate-800 mt-2">Методы интеграции:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-2">
+                        <li><strong>От чтения к говорению:</strong> Дискуссии по прочитанному тексту, ролевые дебаты, формулирование тезисов.</li>
+                        <li><strong>От говорения к письму:</strong> Написание эссе, сочинений-рассуждений на основе предварительного устного обсуждения в парах.</li>
+                        <li><strong>Взаимосвязанный цикл:</strong> Прочитай -> Обсуди с коллегой -> Зафиксируй выводы письменно. Развитие всех каналов восприятия информации.</li>
+                    </ul>
+                `,
+                schemaType: "speech-activity-schema"
+            },
+            {
+                id: 5,
+                title: "Использование Технологии французских творческих мастерских на уроках литературы как средство формирования читательской грамотности",
+                shortTitle: "5. Французские мастерские",
+                speaker: "Агапова Татьяна Валентиновна",
+                link: "https://drive.google.com/drive/folders/1VTxY6vlLwUdK-y-jiPZjwL6xJr7GtYs0?usp=sharing",
+                annotation: `
+                    <p>Технология Французских творческих мастерских (Atelier) ориентирована на индуктивный способ познания, где ученик сам совершает литературное открытие.</p>
+                    <p class="font-semibold text-slate-800 mt-2">Алгоритм работы мастерской:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-2">
+                        <li><strong>Индуктор (Вызов):</strong> Предъявление опорного образа, ассоциативного слова или музыкального фрагмента, пробуждающего личные воспоминания.</li>
+                        <li><strong>Работа с материалом:</strong> Деконструкция литературного текста и создание собственного мини-произведения (реконструкция).</li>
+                        <li><strong>Социализация:</strong> Обмен мнениями, чтение своих текстов в кругу, сопоставление результатов.</li>
+                        <li><strong>Рефлексия:</strong> Осознание собственного пути познания художественного произведения.</li>
+                    </ul>
+                `,
+                schemaType: "french-atelier-schema"
+            },
+            {
+                id: 6,
+                title: "Методика «перевёрнутого класса» как средство формирования читательской и функциональной грамотности на уроках русского языка и литературы",
+                shortTitle: "6. Перевёрнутый класс",
+                speaker: "Масленникова Светлана Александровна",
+                link: "https://drive.google.com/drive/folders/1AfsllIvdDLf2QQADWJ8PNB-mAXlT5QHY",
+                annotation: `
+                    <p>Инновационная модель ротации «Перевёрнутый класс» (Flipped Classroom) переносит теоретическое изучение правил русского языка домой, а практическую отработку — в класс.</p>
+                    <p class="font-semibold text-slate-800 mt-2">Структура модели:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-2">
+                        <li><strong>Дома:</strong> Просмотр учеником короткого видеообъяснения орфограммы, чтение параграфа или инфографики. Первичное несложное тестирование.</li>
+                        <li><strong>В классе:</strong> Освободившееся время тратится на разбор сложных кейсов, групповую творческую работу, дебаты по тексту литературы и развитие функциональной грамотности.</li>
+                    </ul>
+                `,
+                schemaType: "flipped-classroom-schema"
+            },
+            {
+                id: 7,
+                title: "Адаптация текстов разного уровня сложности с помощью Diffit на уроках русского языка",
+                shortTitle: "7. Дифференциация Diffit",
+                speaker: "Ровде Елена Григорьевна",
+                link: "https://drive.google.com/drive/folders/1MqlCDb_fSHfR-EMSV43-Cc0n0Kbe7cRy",
+                annotation: `
+                    <p>Методика использования нейросетевого ассистента Diffit для мгновенного создания разноуровневых дидактических материалов под каждого ученика.</p>
+                    <p class="font-semibold text-slate-800 mt-2">Преимущества инструмента:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-2">
+                        <li><strong>Дифференциация в один клик:</strong> Сервис адаптирует один и тот же текст под разные классы (от базового чтения до продвинутого лингвистического анализа).</li>
+                        <li><strong>Автоматическая генерация заданий:</strong> Подборка словарных слов с дефинициями, вопросов по таксономии Блума, открытых дискуссионных тем на основе текста.</li>
+                    </ul>
+                `,
+                schemaType: "diffit-schema"
+            },
+            {
+                id: 8,
+                title: "Грамотность чтения как инструмент критического мышления: медиативный подход к анализу медиатекстов",
+                shortTitle: "8. Критическое медиамышление",
+                speaker: "Жантасова Юлия Александровна",
+                link: "https://drive.google.com/drive/folders/1-QTwHbJk7P73AOFFgrZQNZDyhoBSox7R?usp=drive_link",
+                annotation: `
+                    <p>Доклад посвящен формированию у учеников критического восприятия информации в эпоху обилия цифровых медиа. Рассматривается роль педагога как медиатора.</p>
+                    <p class="font-semibold text-slate-800 mt-2">Компоненты медиативного подхода:</p>
+                    <ul class="list-disc list-inside space-y-1 pl-2">
+                        <li><strong>Деконструкция медиатекста:</strong> Обучение школьников анализу заголовков, визуального ряда, скрытых посылов и источников информации.</li>
+                        <li><strong>Выявление манипуляций:</strong> Разбор фейковых новостей, эмоционально окрашенных суждений, логических ошибок.</li>
+                        <li><strong>Диалог-дискуссия:</strong> Создание безопасного пространства для высказывания альтернативных гипотез при анализе публицистических материалов.</li>
+                    </ul>
+                `,
+                schemaType: "media-literacy-schema"
+            }
+        ];
+
+        // Global State Variables
+        let currentTopicId = null;
+        let progress = {}; // format: { 1: true, 2: false, ... }
+        let notes = {}; // format: { 1: "text", 2: "text", ... }
+
+        // Initialize Application on Window Load
+        window.onload = function () {
+            // Load state from localStorage if available
+            try {
+                const storedProgress = localStorage.getItem('shmp_medinar4_progress');
+                if (storedProgress) progress = JSON.parse(storedProgress);
+                
+                const storedNotes = localStorage.getItem('shmp_medinar4_notes');
+                if (storedNotes) notes = JSON.parse(storedNotes);
+            } catch (e) {
+                console.warn("Storage access restricted. State running in memory.", e);
+            }
+
+            renderSidebarMenu();
+            renderDashboardGrid();
+            updateProgressMetrics();
+            switchTab('dashboard');
+        };
+
+        // Render Topics into the Sidebar
+        function renderSidebarMenu() {
+            const container = document.getElementById('topics-menu-list');
+            container.innerHTML = '';
+
+            topicsData.forEach(topic => {
+                const isCompleted = progress[topic.id] || false;
+                const statusIcon = isCompleted 
+                    ? `<span class="text-emerald-500 font-bold">✓</span>` 
+                    : `<span class="text-slate-300">•</span>`;
+
+                const btn = document.createElement('button');
+                btn.id = `btn-topic-${topic.id}`;
+                btn.onclick = () => switchTab('topic', topic.id);
+                btn.className = `w-full text-left flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all hover:bg-slate-100 text-slate-700`;
+                btn.innerHTML = `
+                    <span class="truncate pr-2">${topic.shortTitle}</span>
+                    <span id="nav-status-${topic.id}">${statusIcon}</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        // Render Topics into the Dashboard Grid
+        function renderDashboardGrid() {
+            const grid = document.getElementById('dashboard-grid');
+            grid.innerHTML = '';
+
+            topicsData.forEach(topic => {
+                const isCompleted = progress[topic.id] || false;
+                const cardClass = isCompleted 
+                    ? 'border-emerald-200 bg-emerald-50/10 hover:border-emerald-300' 
+                    : 'border-slate-200 bg-white hover:border-indigo-300 hover:shadow-md';
+
+                const statusLabel = isCompleted 
+                    ? '<span class="text-xs bg-emerald-100 text-emerald-800 py-1 px-2.5 rounded-full font-bold">Изучено</span>' 
+                    : '<span class="text-xs bg-slate-100 text-slate-500 py-1 px-2.5 rounded-full font-medium">Не изучено</span>';
+
+                const col = document.createElement('div');
+                col.className = `border rounded-2xl p-5 transition duration-150 flex flex-col justify-between h-full space-y-4 ${cardClass}`;
+                col.innerHTML = `
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[10px] uppercase tracking-wider text-indigo-600 font-extrabold">Тема ${topic.id}</span>
+                            ${statusLabel}
+                        </div>
+                        <h4 class="font-bold text-slate-900 text-sm leading-snug line-clamp-3">${topic.title}</h4>
+                        <p class="text-slate-500 text-xs"><strong>Спикер:</strong> ${topic.speaker}</p>
+                    </div>
+                    <div class="pt-2 flex items-center justify-between gap-2 border-t border-slate-100/60">
+                        <button onclick="switchTab('topic', ${topic.id})" class="text-xs font-bold text-indigo-600 hover:text-indigo-800 transition">Изучить материалы →</button>
+                        <a href="${topic.link}" target="_blank" class="text-[11px] text-slate-400 hover:text-slate-600 transition truncate max-w-[120px]" title="${topic.link}">Перейти по ссылке</a>
+                    </div>
+                `;
+                grid.appendChild(col);
+            });
+        }
+
+        // Switch Tabs (Dashboard vs Topic View)
+        function switchTab(target, topicId = null) {
+            const dashboardEl = document.getElementById('tab-dashboard');
+            const topicEl = document.getElementById('tab-topic-view');
+
+            // Reset navigation styles
+            document.getElementById('btn-dashboard').className = "w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-sm transition-all text-slate-600 hover:bg-slate-100";
+            
+            topicsData.forEach(t => {
+                const btn = document.getElementById(`btn-topic-${t.id}`);
+                if (btn) btn.className = "w-full text-left flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all hover:bg-slate-100 text-slate-700";
+            });
+
+            if (target === 'dashboard') {
+                dashboardEl.classList.remove('hidden');
+                topicEl.classList.add('hidden');
+                
+                document.getElementById('btn-dashboard').className = "w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl font-medium text-sm transition-all bg-indigo-50 text-indigo-700 shadow-sm";
+                currentTopicId = null;
+                renderDashboardGrid(); // Refresh cards completion statuses
+            } else if (target === 'topic' && topicId !== null) {
+                dashboardEl.classList.add('hidden');
+                topicEl.classList.remove('hidden');
+
+                const activeBtn = document.getElementById(`btn-topic-${topicId}`);
+                if (activeBtn) activeBtn.className = "w-full text-left flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all bg-indigo-500 text-white shadow-sm";
+
+                currentTopicId = topicId;
+                loadTopicData(topicId);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Populate Topic Page Data Dynamically
+        function loadTopicData(topicId) {
+            const topic = topicsData.find(t => t.id === topicId);
+            if (!topic) return;
+
+            document.getElementById('topic-badge').innerText = `Тема ${topic.id}`;
+            document.getElementById('topic-title').innerText = topic.title;
+            document.getElementById('topic-speaker').innerText = topic.speaker;
+            document.getElementById('topic-annotation').innerHTML = topic.annotation;
+            
+            // Set first letter of speaker for avatar placeholder
+            document.getElementById('speaker-avatar').innerText = topic.speaker.charAt(0);
+
+            // Links setup
+            const mainLink = document.getElementById('topic-main-link');
+            mainLink.href = topic.link;
+            document.getElementById('topic-link-input').value = topic.link;
+
+            // Notes loading
+            document.getElementById('topic-notes').value = notes[topic.id] || '';
+
+            // Checkbox status
+            const isCompleted = progress[topic.id] || false;
+            const checkbox = document.getElementById('topic-completed-check');
+            checkbox.checked = isCompleted;
+            updateCheckboxLabel(isCompleted);
+
+            // Schema Loading
+            loadSchemaInfographic(topic.schemaType);
+        }
+
+        // Toggle state checkbox label text
+        function updateCheckboxLabel(isCompleted) {
+            const label = document.getElementById('topic-completed-label');
+            if (isCompleted) {
+                label.innerHTML = '<span class="text-emerald-700 font-bold">Изучено! Материал усвоен ✓</span>';
+            } else {
+                label.innerHTML = '<span class="text-slate-600 font-medium">Пометить как изученное</span>';
+            }
+        }
+
+        // Checkbox Interaction on Topic Page
+        function toggleTopicCompletionCurrent() {
+            if (currentTopicId === null) return;
+            const checkbox = document.getElementById('topic-completed-check');
+            const isChecked = checkbox.checked;
+            
+            progress[currentTopicId] = isChecked;
+            updateCheckboxLabel(isChecked);
+            
+            // Update sidebar state
+            const sidebarStatus = document.getElementById(`nav-status-${currentTopicId}`);
+            if (sidebarStatus) {
+                sidebarStatus.innerHTML = isChecked 
+                    ? `<span class="text-emerald-500 font-bold">✓</span>` 
+                    : `<span class="text-slate-300">•</span>`;
+            }
+
+            saveStateToStorage();
+            updateProgressMetrics();
+            showToast(isChecked ? "Тема отмечена как изученная!" : "Тема убрана из изученных");
+        }
+
+        // Update overall progress metrics in UI
+        function updateProgressMetrics() {
+            const completedCount = Object.keys(progress).filter(key => progress[key] === true).length;
+            document.getElementById('progress-count').innerText = completedCount;
+            
+            const pct = (completedCount / 8) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const statusText = document.getElementById('progress-status-text');
+            const certCard = document.getElementById('certificate-card');
+
+            if (completedCount === 0) {
+                statusText.innerText = "Начните изучение тем!";
+                certCard.classList.add('hidden');
+            } else if (completedCount < 4) {
+                statusText.innerText = "Отличное начало, продолжайте!";
+                certCard.classList.add('hidden');
+            } else if (completedCount < 8) {
+                statusText.innerText = "Больше половины пройдено!";
+                certCard.classList.add('hidden');
+            } else {
+                statusText.innerText = "Все темы изучены! Поздравляем!";
+                certCard.classList.remove('hidden'); // Show certificate creation block
+            }
+        }
+
+        // Notes Autosave
+        function saveCurrentTopicNotes() {
+            if (currentTopicId === null) return;
+            const text = document.getElementById('topic-notes').value;
+            notes[currentTopicId] = text;
+            saveStateToStorage();
+        }
+
+        // Reset progress function
+        function resetAllProgress() {
+            if (confirm("Вы уверены, что хотите сбросить весь прогресс изучения вебинаров и конспекты?")) {
+                progress = {};
+                notes = {};
+                saveStateToStorage();
+                
+                // Reset sidebar checks
+                topicsData.forEach(t => {
+                    const el = document.getElementById(`nav-status-${t.id}`);
+                    if (el) el.innerHTML = `<span class="text-slate-300">•</span>`;
+                });
+
+                updateProgressMetrics();
+                
+                // If on topic page, update checkbox UI
+                if (currentTopicId !== null) {
+                    document.getElementById('topic-completed-check').checked = false;
+                    updateCheckboxLabel(false);
+                    document.getElementById('topic-notes').value = '';
+                }
+                
+                renderDashboardGrid();
+                showToast("Весь прогресс успешно обнулен!");
+            }
+        }
+
+        // Local Storage Sync helper
+        function saveStateToStorage() {
+            try {
+                localStorage.setItem('shmp_medinar4_progress', JSON.stringify(progress));
+                localStorage.setItem('shmp_medinar4_notes', JSON.stringify(notes));
+            } catch (e) {
+                console.warn("Storage access not available to save state", e);
+            }
+        }
+
+        // Copy direct link to clipboard
+        function copyCurrentTopicLink() {
+            const input = document.getElementById('topic-link-input');
+            input.select();
+            input.setSelectionRange(0, 99999); // Mobile
+            
+            try {
+                document.execCommand('copy');
+                showToast("Ссылка скопирована в буфер обмена!");
+            } catch (err) {
+                showToast("Ошибка при копировании. Выделите и скопируйте вручную.");
+            }
+        }
+
+        // Custom Toast Notification display
+        function showToast(text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-text').innerText = text;
+            
+            toast.classList.remove('opacity-0', 'translate-y-10', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-10', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+
+        // Certificate Modals
+        function openCertificateModal() {
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificateModal() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+
+        function generateAndOpenCertificate() {
+            const name = document.getElementById('cert-user-name').value.trim();
+            const school = document.getElementById('cert-user-school').value.trim();
+
+            if (!name) {
+                alert("Пожалуйста, введите ваше ФИО для корректного отображения!");
+                return;
+            }
+
+            document.getElementById('cert-output-name').innerText = name;
+            document.getElementById('cert-output-school').innerText = school || "Образовательное учреждение";
+            
+            // Random Certificate ID generator
+            const certId = "MED-4-" + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('cert-output-id').innerText = certId;
+
+            closeCertificateModal();
+            document.getElementById('certificate-print-view').classList.remove('hidden');
+        }
+
+        // Close Print View
+        function closeCertificatePrintView() {
+            document.getElementById('certificate-print-view').classList.add('hidden');
+        }
+
+        // ==========================================
+        // INFOGRAPHICS & DIAGRAMS GENERATORS (SVG)
+        // ==========================================
+        function loadSchemaInfographic(type) {
+            const container = document.getElementById('topic-schema-content');
+            
+            let html = "";
+            switch (type) {
+                case "game-schema":
+                    html = `
+                    <div class="space-y-4">
+                        <p class="text-xs text-slate-500 text-center mb-2">Схема интеграции интерактивных игр для детей с ООП (Особыми Образовательными Потребностями)</p>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 text-center">
+                                <div class="w-10 h-10 rounded-full bg-indigo-500 text-white flex items-center justify-center font-bold mx-auto mb-2 text-sm shadow">1</div>
+                                <h5 class="font-bold text-xs text-indigo-900">Развитие памяти</h5>
+                                <p class="text-[11px] text-slate-500 mt-1 leading-normal">Парные карточки, мнемотаблицы, визуальное ассоциирование слов с картинками.</p>
+                            </div>
+                            <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-4 text-center">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center font-bold mx-auto mb-2 text-sm shadow">2</div>
+                                <h5 class="font-bold text-xs text-emerald-900">Воображение</h5>
+                                <p class="text-[11px] text-slate-500 mt-1 leading-normal">Творческие фантазийные сценарии, конструирование сюжета с опорой на схемы.</p>
+                            </div>
+                            <div class="bg-amber-50 border border-amber-100 rounded-xl p-4 text-center">
+                                <div class="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold mx-auto mb-2 text-sm shadow">3</div>
+                                <h5 class="font-bold text-xs text-amber-900">Крит. мышление</h5>
+                                <p class="text-[11px] text-slate-500 mt-1 leading-normal">Сравнение, выявление несоответствий в текстах, классификация понятий.</p>
+                            </div>
+                        </div>
+                        <div class="bg-white border border-slate-100 rounded-xl p-3 text-center text-xs text-slate-500 max-w-md mx-auto">
+                            <strong>Итог для ООП:</strong> Снижение барьера страха ошибки через безопасную игровую среду.
+                        </div>
+                    </div>`;
+                    break;
+                    
+                case "digital-schema":
+                    html = `
+                    <div class="space-y-4">
+                        <p class="text-xs text-slate-500 text-center mb-2">Классификация цифровых технологий на уроках русского языка</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="border border-slate-200 bg-white rounded-xl p-3.5 flex items-start space-x-3">
+                                <div class="bg-pink-100 text-pink-700 p-2 rounded-lg text-xs font-bold">Тесты</div>
+                                <div>
+                                    <h6 class="font-bold text-xs text-slate-800">Экспресс-контроль</h6>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Входной срез, викторины орфограмм (Wordwall, Kahoot).</p>
+                                </div>
+                            </div>
+                            <div class="border border-slate-200 bg-white rounded-xl p-3.5 flex items-start space-x-3">
+                                <div class="bg-blue-100 text-blue-700 p-2 rounded-lg text-xs font-bold">Сотр.</div>
+                                <div>
+                                    <h6 class="font-bold text-xs text-slate-800">Совместные доски</h6>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Синхронный разбор предложений и синтаксиса на Miro/Padlet.</p>
+                                </div>
+                            </div>
+                            <div class="border border-slate-200 bg-white rounded-xl p-3.5 flex items-start space-x-3">
+                                <div class="bg-purple-100 text-purple-700 p-2 rounded-lg text-xs font-bold">Гейм.</div>
+                                <div>
+                                    <h6 class="font-bold text-xs text-slate-800">Интерактивные упражнения</h6>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Тренажеры падежей и спряжений с мгновенной обратной связью.</p>
+                                </div>
+                            </div>
+                            <div class="border border-slate-200 bg-white rounded-xl p-3.5 flex items-start space-x-3">
+                                <div class="bg-amber-100 text-amber-700 p-2 rounded-lg text-xs font-bold">Рефл.</div>
+                                <div>
+                                    <h6 class="font-bold text-xs text-slate-800">Электронные журналы</h6>
+                                    <p class="text-[11px] text-slate-500 mt-0.5">Мониторинг прогресса учащегося на протяжении темы.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                    break;
+                    
+                case "text-comprehension-schema":
+                    html = `
+                    <div class="space-y-4">
+                        <p class="text-xs text-slate-500 text-center mb-2">Этапы стратегического чтения на стадии осмысления текста</p>
+                        <div class="relative flex flex-col space-y-3">
+                            <div class="flex items-center space-x-3 bg-white border border-slate-200 rounded-xl p-3">
+                                <span class="bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
+                                <div>
+                                    <h6 class="font-bold text-xs text-slate-800">Разметка текста (Стратегия ИНСЕРТ)</h6>
+                                    <p class="text-[11px] text-slate-500">Систематизация информации на полях (знаю, новое, сомневаюсь, хочу спросить).</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 bg-white border border-slate-200 rounded-xl p-3">
+                                <span class="bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0">2</span>
+                                <div>
+                                    <h6 class="font-bold text-xs text-slate-800">Дифференциация вопросов</h6>
+                                    <p class="text-[11px] text-slate-500">Постановка репродуктивных (тонких) и интерпретационных (толстых) вопросов.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 bg-white border border-slate-200 rounded-xl p-3">
+                                <span class="bg-indigo-600 text-white w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold shrink-0">3</span>
+                                <div>
+                                    <h6 class="font-bold text-xs text-slate-800">Двойные дневники и синтез</h6>
+                                    <p class="text-[11px] text-slate-500">Извлечение цитат с личной интерпретацией их эмоционального смысла.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                    break;
+                    
+                case "speech-activity-schema":
+                    html = `
+                    <div class="space-y-4 text-center">
+                        <p class="text-xs text-slate-500 mb-2">Взаимосвязь видов речевой деятельности</p>
+                        
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+                            <!-- Reading -->
+                            <div class="bg-slate-100 border border-slate-200 rounded-xl p-3 w-32 shrink-0">
+                                <h6 class="font-bold text-xs text-indigo-900">Чтение</h6>
+                                <p class="text-[10px] text-slate-500 mt-1">Восприятие и смысловой анализ текста</p>
+                            </div>
+                            
+                            <div class="hidden md:block text-slate-400 font-bold">⇄</div>
+                            <div class="md:hidden text-slate-400 font-bold">⇅</div>
+
+                            <!-- Speaking -->
+                            <div class="bg-indigo-600 text-white rounded-xl p-3.5 w-36 shrink-0 shadow-md">
+                                <h6 class="font-bold text-xs">Говорение</h6>
+                                <p class="text-[10px] text-indigo-100 mt-1">Озвучивание тезисов, дебаты, монолог</p>
+                            </div>
+
+                            <div class="hidden md:block text-slate-400 font-bold">⇄</div>
+                            <div class="md:hidden text-slate-400 font-bold">⇅</div>
+
+                            <!-- Writing -->
+                            <div class="bg-slate-100 border border-slate-200 rounded-xl p-3 w-32 shrink-0">
+                                <h6 class="font-bold text-xs text-indigo-900">Письмо</h6>
+                                <p class="text-[10px] text-slate-500 mt-1">Создание эссе, фиксация устной мысли</p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-xs text-slate-600 bg-amber-50 border border-amber-100 p-2.5 rounded-lg max-w-sm mx-auto">
+                            <strong>Методический вывод:</strong> Развитие одного вида речевой деятельности напрямую стимулирует и улучшает другие.
+                        </div>
+                    </div>`;
+                    break;
+                    
+                case "french-atelier-schema":
+                    html = `
+                    <div class="space-y-4">
+                        <p class="text-xs text-slate-500 text-center mb-2">Технологический цикл Французской Творческой Мастерской</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
+                                <div class="text-xs font-bold text-indigo-600">Шаг 1</div>
+                                <h6 class="font-bold text-[11px] text-slate-800 mt-0.5">Индуктор</h6>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Ключевое слово, звук, образ-вызов.</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
+                                <div class="text-xs font-bold text-indigo-600">Шаг 2</div>
+                                <h6 class="font-bold text-[11px] text-slate-800 mt-0.5">Создание</h6>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Работа с текстом, деконструкция.</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
+                                <div class="text-xs font-bold text-indigo-600">Шаг 3</div>
+                                <h6 class="font-bold text-[11px] text-slate-800 mt-0.5">Социализация</h6>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Обсуждение работ в группах.</p>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
+                                <div class="text-xs font-bold text-indigo-600">Шаг 4</div>
+                                <h6 class="font-bold text-[11px] text-slate-800 mt-0.5">Рефлексия</h6>
+                                <p class="text-[10px] text-slate-400 mt-0.5">Анализ эмоций и инсайтов.</p>
+                            </div>
+                        </div>
+                    </div>`;
+                    break;
+                    
+                case "flipped-classroom-schema":
+                    html = `
+                    <div class="space-y-4">
+                        <p class="text-xs text-slate-500 text-center mb-2">Ротация «Перевёрнутого класса» (Flipped Classroom)</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-slate-100 border border-slate-200 rounded-xl p-4">
+                                <span class="inline-block bg-slate-500 text-white text-[9px] font-bold px-2 py-0.5 rounded-full mb-2">ДОМА (Теория)</span>
+                                <h6 class="font-bold text-xs text-slate-800">Самостоятельное изучение:</h6>
+                                <ul class="list-disc list-inside text-[11px] text-slate-500 space-y-1 mt-1">
+                                    <li>Просмотр видеоролика (3-5 мин);</li>
+                                    <li>Чтение базовых правил;</li>
+                                    <li>Прохождение короткого теста для самопроверки.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4">
+                                <span class="inline-block bg-indigo-600 text-white text-[9px] font-bold px-2 py-0.5 rounded-full mb-2">В КЛАССЕ (Практика)</span>
+                                <h6 class="font-bold text-xs text-indigo-900">Активная работа с учителем:</h6>
+                                <ul class="list-disc list-inside text-[11px] text-slate-600 space-y-1 mt-1">
+                                    <li>Разбор сложных орфограмм;</li>
+                                    <li>Творческое групповое письмо;</li>
+                                    <li>Дискуссии, тренинг грамотности.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>`;
+                    break;
+                    
+                case "diffit-schema":
+                    html = `
+                    <div class="space-y-4">
+                        <p class="text-xs text-slate-500 text-center mb-2">Схема работы нейросетевого ассистента Diffit</p>
+                        <div class="flex flex-col items-center">
+                            <!-- Step 1 -->
+                            <div class="bg-white border border-slate-200 rounded-xl p-2.5 w-full text-center max-w-sm">
+                                <span class="text-[10px] font-bold text-slate-400">1. ИСХОДНЫЕ ДАННЫЕ</span>
+                                <h6 class="font-bold text-xs text-slate-800">Ввод сложного текста или темы урока</h6>
+                            </div>
+                            <div class="text-slate-400 my-1 font-bold">↓</div>
+                            <!-- Step 2 -->
+                            <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3 w-full text-center max-w-sm">
+                                <span class="text-[10px] font-bold text-indigo-500">2. АЛГОРИТМ DIFFIT</span>
+                                <h6 class="font-bold text-xs text-indigo-900">Снижение языковой сложности (Lexile)</h6>
+                                <p class="text-[9px] text-slate-500">Авто-генерация вопросов и списков словарных слов</p>
+                            </div>
+                            <div class="text-slate-400 my-1 font-bold">↓</div>
+                            <!-- Step 3 -->
+                            <div class="grid grid-cols-3 gap-2 w-full">
+                                <div class="bg-emerald-50 border border-emerald-100 rounded-lg p-2 text-center">
+                                    <h6 class="font-bold text-[10px] text-emerald-900">Уровень А</h6>
+                                    <p class="text-[9px] text-slate-400 mt-0.5">Упрощенная структура для ООП</p>
+                                </div>
+                                <div class="bg-blue-50 border border-blue-100 rounded-lg p-2 text-center">
+                                    <h6 class="font-bold text-[10px] text-blue-900">Уровень B</h6>
+                                    <p class="text-[9px] text-slate-400 mt-0.5">Стандартный уровень класса</p>
+                                </div>
+                                <div class="bg-pink-50 border border-pink-100 rounded-lg p-2 text-center">
+                                    <h6 class="font-bold text-[10px] text-pink-900">Уровень C</h6>
+                                    <p class="text-[9px] text-slate-400 mt-0.5">Продвинутый / Олимпиадный</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+                    break;
+                    
+                case "media-literacy-schema":
+                    html = `
+                    <div class="space-y-4">
+                        <p class="text-xs text-slate-500 text-center mb-2">Пирамида деконструкции медиатекста на уроках</p>
+                        <div class="flex flex-col space-y-1.5 max-w-md mx-auto">
+                            <div class="bg-indigo-950 text-indigo-50 rounded-lg p-2.5 text-center text-xs font-bold">
+                                4. Ценности и убеждения (Какой скрытый посыл автора?)
+                            </div>
+                            <div class="bg-indigo-800 text-indigo-50 rounded-lg p-2.5 text-center text-xs font-bold">
+                                3. Способ воздействия (Как привлекается внимание аудитории?)
+                            </div>
+                            <div class="bg-indigo-600 text-indigo-50 rounded-lg p-2.5 text-center text-xs font-bold">
+                                2. Источник (Кто создал данное сообщение и зачем?)
+                            </div>
+                            <div class="bg-indigo-400 text-indigo-50 rounded-lg p-2.5 text-center text-xs font-bold">
+                                1. Факты (Что сообщается напрямую? Что опущено?)
+                            </div>
+                        </div>
+                    </div>`;
+                    break;
+                    
+                default:
+                    html = `<p class="text-xs text-slate-400 text-center">Схема к данной теме находится в разработке.</p>`;
+            }
+
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
